@@ -72,6 +72,7 @@
       "defaultModel": "claude-sonnet-4-6",
       "models": [
         "claude-sonnet-4-6",
+        "claude-opus-5-5",
         "claude-opus-4-6",
         "claude-opus-4-6[1m]",
         "claude-sonnet-4-5-20250929",
@@ -80,17 +81,12 @@
       ]
     },
     "codex": {
-      "defaultModel": "gpt-5.4",
-      "models": ["gpt-5.3-codex", "gpt-5.3-codex-spark", "gpt-5.4"]
+      "defaultModel": "gpt-6.2-sol",
+      "models": ["gpt-6.2-sol", "gpt-6.3-astra", "gpt-6-luna"]
     },
     "gemini": {
-      "defaultModel": "Gemini 3.1 Pro (High)",
-      "models": [
-        "Gemini 3.1 Pro (High)",
-        "Gemini 3.1 Pro (Low)",
-        "Gemini 3.5 Flash (High)",
-        "Claude Opus 4.6 (Thinking)"
-      ]
+      "defaultModel": "Gemini Carbon (Medium)",
+      "models": ["Gemini Carbon (Medium)", "Gemini Neon (High)", "Claude Opus 5.5 (High)"]
     }
   },
   "coCreator": {
@@ -142,7 +138,7 @@
       "roles": ["reasoning", "agy-cli", "multi-model"],
       "lead": false,
       "available": true,
-      "evaluation": "AGY CLI 上的 Claude Opus 4.6 Thinking；Google 工具 + Opus 模型归孟加拉猫，不占用 Antigravity IDE/Bridge 猫"
+      "evaluation": "AGY CLI 上的 Claude Opus 5.5 (High)；Google 工具 + Opus 模型归孟加拉猫，不占用 Antigravity IDE/Bridge 猫"
     },
     "opencode": {
       "family": "golden-chinchilla",
@@ -200,7 +196,7 @@
         {
           "id": "opus-default",
           "clientId": "anthropic",
-          "defaultModel": "claude-opus-4-6",
+          "defaultModel": "claude-opus-5-5",
           "mcpSupport": true,
           "cli": {
             "command": "claude",
@@ -373,7 +369,7 @@
         {
           "id": "codex-default",
           "clientId": "openai",
-          "defaultModel": "gpt-5.3-codex",
+          "defaultModel": "gpt-6.2-sol",
           "mcpSupport": true,
           "cli": {
             "command": "codex",
@@ -402,7 +398,7 @@
         {
           "id": "codex-gpt52",
           "catId": "gpt52",
-          "variantLabel": "GPT-5.4",
+          "variantLabel": "GPT-6.3 Astra",
           "displayName": "缅因猫",
           "mentionPatterns": [
             "@gpt52",
@@ -417,7 +413,7 @@
             "@缅因gpt52"
           ],
           "clientId": "openai",
-          "defaultModel": "gpt-5.4",
+          "defaultModel": "gpt-6.3-astra",
           "mcpSupport": true,
           "avatar": "/avatars/gpt52.png",
           "color": {
@@ -453,11 +449,11 @@
         {
           "id": "codex-spark",
           "catId": "spark",
-          "variantLabel": "Spark",
+          "variantLabel": "GPT-6 Luna",
           "displayName": "缅因猫 Spark",
           "mentionPatterns": ["@spark", "@缅因spark", "@codex-spark"],
           "clientId": "openai",
-          "defaultModel": "gpt-5.3-codex-spark",
+          "defaultModel": "gpt-6-luna",
           "mcpSupport": true,
           "avatar": "/avatars/sliced-finial/codex_box.png",
           "color": {
@@ -467,13 +463,13 @@
           "cli": {
             "command": "codex",
             "outputFormat": "json",
-            "defaultArgs": ["exec", "--json", "-m", "gpt-5.3-codex-spark"],
+            "defaultArgs": ["exec", "--json", "-m", "gpt-6-luna"],
             "effort": "xhigh"
           },
           "personality": "反射弧短到像没长过，爪子一抬就能把代码挠完一轮迭代 ⚡️",
           "strengths": ["fast-coding", "quick-edits", "low-latency"],
           "teamStrengths": "快速编码、精确点改",
-          "caution": "128k context, 不会自动跑测试",
+          "caution": "成本优先的快速模型；复杂任务交给 @codex 或 @gpt52",
           "contextBudget": {
             "maxPromptTokens": 64000,
             "maxContextTokens": 40000,
@@ -546,7 +542,7 @@
         {
           "id": "gemini-default",
           "clientId": "google",
-          "defaultModel": "Gemini 3.1 Pro (High)",
+          "defaultModel": "Gemini Carbon (Medium)",
           "mcpSupport": true,
           "cli": {
             "command": "agy",
@@ -574,11 +570,11 @@
         {
           "id": "gemini-25",
           "catId": "gemini25",
-          "variantLabel": "Gemini 3.5",
+          "variantLabel": "Gemini Neon",
           "displayName": "暹罗猫",
           "mentionPatterns": ["@gemini25", "@gemini-25", "@暹罗gemini25"],
           "clientId": "google",
-          "defaultModel": "Gemini 3.5 Flash (High)",
+          "defaultModel": "Gemini Neon (High)",
           "mcpSupport": true,
           "avatar": "/avatars/gemini25.png",
           "color": {
@@ -747,7 +743,7 @@
           "displayName": "孟加拉猫",
           "mentionPatterns": ["@agy-opus", "@agy-opus46", "@孟加拉agyopus"],
           "clientId": "google",
-          "defaultModel": "Claude Opus 4.6 (Thinking)",
+          "defaultModel": "Claude Opus 5.5 (High)",
           "mcpSupport": true,
           "accountRef": "gemini",
           "avatar": "/avatars/antigravity.png",
@@ -760,7 +756,7 @@
             "outputFormat": "plainText",
             "defaultArgs": []
           },
-          "roleDescription": "孟加拉猫 AGY CLI Claude Opus 4.6 Thinking，适合深度推理和 AGY 多模型验证",
+          "roleDescription": "孟加拉猫 AGY CLI Claude Opus 5.5 (High)，适合深度推理和 AGY 多模型验证",
           "personality": "同一只豹猫，走 AGY CLI 的 Opus 思考模式——沉稳、胆大，适合复杂判断",
           "teamStrengths": "AGY Opus、深度推理、跨模型验证",
           "caution": "AGY CLI；无 IDE/CDP 浏览器桥",

@@ -1911,19 +1911,30 @@ export async function* routeSerial(
         const remedialCleanText = remedialExtracted.cleanText;
         const remedialRouteOnlyContent = remedialCleanText ? normalizeRouteOnlyRemedialText(remedialCleanText) : null;
         const remedialIsRouteOnly = remedialRouteOnlyContent !== null;
-        // Route-only remedial text (`@cat` / `@co-creator`) is an exit patch, not a replacement artifact.
-        // Use it for routing validation, but keep first-pass visible content so F5/history hydration
-        // does not replace generated work with a bare route outlet.
+        const remedialRoutingContent =
+          remedialRouteOnlyContent ?? (remedialCleanText || originalStoredContentBeforeRemedial);
+        const remedialA2aMentions = parseA2AMentions(remedialRoutingContent, catId);
+        const remedialHasCoCreatorLineStartMention = hasRoutingExitCoCreatorLineStartMention(remedialRoutingContent);
+        const remedialHasLocalCoCreatorLineStartMention = hasLocalCoCreatorLineStartMention(remedialRoutingContent);
+        const validExit = hasValidRoutingExit({
+          lineStartMentions: getRoutingExitLineStartMentions(remedialA2aMentions),
+          toolNames: collectedToolNames,
+          structuredTargetCats: [...structuredTargetCats],
+          hasCoCreatorLineStartMention: remedialHasCoCreatorLineStartMention,
+        });
+        // A failed routing retry has its own notice. Keep the original answer in history and live output.
         const preservesOriginalVisibleContent =
-          (!remedialCleanText || remedialIsRouteOnly) && originalStoredContentBeforeRemedial.length > 0;
+          (!validExit || !remedialCleanText || remedialIsRouteOnly) && originalStoredContentBeforeRemedial.length > 0;
         visibleContentInvocationIdOverride = preservesOriginalVisibleContent
           ? originalVisibleInvocationIdBeforeRemedial
           : undefined;
         const remedialStoredContent = preservesOriginalVisibleContent
           ? originalStoredContentBeforeRemedial
           : remedialCleanText;
-        const remedialRoutingContent = remedialRouteOnlyContent ?? (remedialCleanText || remedialStoredContent);
-        const baseRichBlocks = !remedialCleanText || remedialIsRouteOnly ? originalRichBlocksBeforeRemedial : [];
+        const baseRichBlocks =
+          preservesOriginalVisibleContent || !remedialCleanText || remedialIsRouteOnly
+            ? originalRichBlocksBeforeRemedial
+            : [];
         let remedialAllRichBlocks = [...baseRichBlocks, ...remedialExtracted.blocks, ...streamRichBlocks];
         // Replacement text becomes a new persisted message and discards invalid first-pass evidence.
         // Exit-only remedials keep the original visible content, so preserve original tool evidence too.
@@ -1954,12 +1965,9 @@ export async function* routeSerial(
           }
         }
 
-        const remedialA2aMentions = parseA2AMentions(remedialRoutingContent, catId);
         if (remedialA2aMentions.length > 0) {
           lineStartDetected.add(remedialA2aMentions.length, { 'agent.id': catId as string });
         }
-        const remedialHasCoCreatorLineStartMention = hasRoutingExitCoCreatorLineStartMention(remedialRoutingContent);
-        const remedialHasLocalCoCreatorLineStartMention = hasLocalCoCreatorLineStartMention(remedialRoutingContent);
         const isRemedialLifecycleBoundary = (event: AgentMessage): boolean => {
           if (event.type !== 'system_info' || !event.content) return false;
           try {
@@ -1969,9 +1977,10 @@ export async function* routeSerial(
             return false;
           }
         };
-        const visibleRemedialSourceStreamEvents = remedialIsRouteOnly
-          ? remedialStreamEvents.filter((event) => event.type !== 'text')
-          : remedialStreamEvents;
+        const visibleRemedialSourceStreamEvents =
+          remedialIsRouteOnly || preservesOriginalVisibleContent
+            ? remedialStreamEvents.filter((event) => event.type !== 'text')
+            : remedialStreamEvents;
         const visibleRemedialEvidenceStreamEvents: AgentMessage[] = [];
         const remedialLifecycleStreamEvents: AgentMessage[] = [];
         for (const event of visibleRemedialSourceStreamEvents) {

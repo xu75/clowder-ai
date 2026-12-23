@@ -22,6 +22,9 @@ export const CONTEXT_WINDOW_SIZES: Record<string, number> = {
   'gpt-5.3': 128_000,
   'gpt-5.2': 128_000,
   'gpt-5.1-codex': 400_000,
+  'gpt-6.2-sol': 1_050_000,
+  'gpt-6.3-astra': 1_050_000,
+  'gpt-6-luna': 1_050_000,
   o3: 200_000,
   'o4-mini': 200_000,
   // MiniMax

@@ -21,4 +21,18 @@ describe('CLI effort presets', () => {
     ]);
     expect(getCliEffortOptionsForProvider('openai', 'gpt-5.5')).toEqual(['low', 'medium', 'high', 'xhigh']);
   });
+
+  it('uses official GPT-6 effort sets per model tier', () => {
+    const astraAndSol = ['low', 'medium', 'high', 'xhigh', 'max'];
+    expect(getCliEffortOptionsForProvider('openai', 'gpt-6.2-sol')).toEqual(astraAndSol);
+    expect(getCliEffortOptionsForProvider('openai', 'openai/gpt-6.3-astra')).toEqual(astraAndSol);
+    expect(getCliEffortOptionsForProvider('openai', 'gpt-6-luna')).toEqual([
+      'none',
+      'low',
+      'medium',
+      'high',
+      'xhigh',
+      'max',
+    ]);
+  });
 });

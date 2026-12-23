@@ -956,7 +956,16 @@ describe('F177 Phase H — route-serial routing guard remedial invoke', () => {
       'Still continuing without a route.',
     ]);
 
-    const { appended, calls } = await runRoute(service, 'thread-routing-guard-3');
+    const { appended, calls, yielded } = await runRoute(service, 'thread-routing-guard-3');
+    const replies = appended.filter((m) => m.catId === 'codex' && m.origin === 'stream');
+    assert.deepEqual(
+      replies.map((m) => m.content),
+      ['I will keep going from here.'],
+    );
+    assert.deepEqual(
+      yielded.filter((m) => m.type === 'text').map((m) => m.content),
+      ['I will keep going from here.'],
+    );
 
     assert.equal(calls.length, 2, 'one-shot cost guard must prevent a third codex invocation');
     const failure = appended.find((m) => m.source?.connector === 'routing-guard-failure');

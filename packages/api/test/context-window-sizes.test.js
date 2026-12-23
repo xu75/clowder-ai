@@ -20,6 +20,9 @@ describe('getContextWindowFallback', () => {
     assert.equal(getContextWindowFallback('claude-opus-4-6'), 200_000);
     assert.equal(getContextWindowFallback('claude-sonnet-4-5'), 200_000);
     assert.equal(getContextWindowFallback('gpt-5.3'), 128_000);
+    assert.equal(getContextWindowFallback('gpt-6.2-sol'), 1_050_000);
+    assert.equal(getContextWindowFallback('gpt-6.3-astra'), 1_050_000);
+    assert.equal(getContextWindowFallback('gpt-6-luna'), 1_050_000);
     assert.equal(getContextWindowFallback('MiniMax-M3'), 1_000_000);
     assert.equal(getContextWindowFallback('minimax-m3'), 1_000_000);
     assert.equal(getContextWindowFallback('gemini-2.5-pro'), 1_000_000);
@@ -49,6 +52,7 @@ describe('getContextWindowFallback', () => {
     assert.equal(getContextWindowFallback('anthropic/claude-sonnet-4-5'), 200_000);
     assert.equal(getContextWindowFallback('openai-compat/gpt-5.3'), 128_000);
     assert.equal(getContextWindowFallback('openai-compat/gpt-5.1-codex'), 400_000);
+    assert.equal(getContextWindowFallback('openai/gpt-6.3-astra'), 1_050_000);
     assert.equal(getContextWindowFallback('minimax/MiniMax-M3'), 1_000_000);
     assert.equal(getContextWindowFallback('minimax/minimax-m3'), 1_000_000);
     assert.equal(getContextWindowFallback('google/gemini-2.5-pro'), 1_000_000);

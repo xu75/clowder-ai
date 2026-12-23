@@ -109,5 +109,8 @@
     "autoFixAllowlist": [
       "biome"
     ]
+  },
+  "optionalDependencies": {
+    "@openai/codex": "0.180.0"
   }
 }

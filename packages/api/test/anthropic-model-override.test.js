@@ -1,7 +1,7 @@
 /**
- * Bug fix: anthropic protocol cats should pass account.models to
- * CAT_CAFE_ANTHROPIC_MODEL_OVERRIDE so ClaudeAgentService can remap
- * non-Anthropic model names via ANTHROPIC_DEFAULT_*_MODEL env vars.
+ * Regression: account.models is an availability list, not a runtime default.
+ * The member-selected model must remain authoritative for Anthropic API-key
+ * accounts, whether or not the account advertises models.
  *
  * Root cause: invoke-single-cat.ts only set MODEL_OVERRIDE in the
  * opencode branch, not in the anthropic protocol branch.
@@ -22,7 +22,7 @@ async function collect(iterable) {
 
 let invokeSingleCat;
 
-describe('anthropic protocol model override from account.models', () => {
+describe('anthropic protocol model override from member defaultModel', () => {
   before(async () => {
     const tempDir = await mkdtemp(join(tmpdir(), 'anthro-model-audit-'));
     process.env.AUDIT_LOG_DIR = tempDir;
@@ -30,7 +30,7 @@ describe('anthropic protocol model override from account.models', () => {
     invokeSingleCat = mod.invokeSingleCat;
   });
 
-  it('sets CAT_CAFE_ANTHROPIC_MODEL_OVERRIDE when account has models array', async () => {
+  it('uses member defaultModel instead of account.models[0]', async () => {
     const root = await mkdtemp(join(tmpdir(), 'anthro-model-override-'));
     const apiDir = join(root, 'packages', 'api');
     const catCafeDir = join(root, '.cat-cafe');
@@ -121,12 +121,12 @@ describe('anthropic protocol model override from account.models', () => {
     assert.equal(callbackEnv.CAT_CAFE_ANTHROPIC_API_KEY, 'sk-test-dd999');
     assert.equal(
       callbackEnv.CAT_CAFE_ANTHROPIC_MODEL_OVERRIDE,
-      'gpt-5.4',
-      'anthropic protocol cats with account.models should set MODEL_OVERRIDE',
+      'claude-opus-5-5',
+      'account availability order must not replace the member-selected model',
     );
   });
 
-  it('does NOT set MODEL_OVERRIDE when account has no models array', async () => {
+  it('uses member defaultModel when account has no models array', async () => {
     const root = await mkdtemp(join(tmpdir(), 'anthro-no-model-'));
     const apiDir = join(root, 'packages', 'api');
     const catCafeDir = join(root, '.cat-cafe');
@@ -215,8 +215,8 @@ describe('anthropic protocol model override from account.models', () => {
     assert.equal(callbackEnv.CAT_CAFE_ANTHROPIC_PROFILE_MODE, 'api_key');
     assert.equal(
       callbackEnv.CAT_CAFE_ANTHROPIC_MODEL_OVERRIDE,
-      undefined,
-      'should NOT set MODEL_OVERRIDE when account has no models',
+      'claude-opus-5-5',
+      'member model must not depend on account.models being populated',
     );
   });
 });

@@ -2288,6 +2288,22 @@ describe('CodexAgentService Tests (CLI mode)', { concurrency: false }, () => {
     );
   });
 
+  test('surfaces model_not_found even if CLI setup items completed before exit 1', async () => {
+    const proc = createMockProcess();
+    const service = new CodexAgentService({ l0CompilerFn: fakeL0Compiler, spawnFn: createMockSpawnFn(proc) });
+    const promise = collect(service.invoke('connectivity check'));
+    proc.stdout.write(`${JSON.stringify({ type: 'thread.started', thread_id: 'tx' })}\n`);
+    proc.stdout.write(`${JSON.stringify({ type: 'item.completed', item: { type: 'reasoning', text: '' } })}\n`);
+    proc.stdout.write(
+      `${JSON.stringify({ type: 'error', message: 'model_not_found: model_not_in_accessible_catalog' })}\n`,
+    );
+    finishExit(proc, 1);
+
+    const errors = (await promise).filter((m) => m.type === 'error');
+    assert.equal(errors.length, 1);
+    assert.match(errors[0].error, /model_not_found/);
+  });
+
   test('does NOT suppress exit code 1 when substantive output is followed by compact failure', async () => {
     const proc = createMockProcess();
     const spawnFn = createMockSpawnFn(proc);

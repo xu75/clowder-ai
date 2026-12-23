@@ -145,10 +145,13 @@ function withRecentDiagnostics(base: string, recentErrors: string[]): string {
 function hasNonSuppressibleCodexExitOneDiagnostics(
   event: {
     message?: string;
+    reasonCode?: string | null;
     cliDiagnostics?: { publicSummary?: string; safeExcerpt?: string };
   },
   recentErrors: string[],
 ): boolean {
+  // A rejected model can follow completed CLI setup items without any assistant reply.
+  if (event.reasonCode === 'model_not_found') return true;
   const diagnosticText = [
     event.message,
     event.cliDiagnostics?.publicSummary,
@@ -158,7 +161,7 @@ function hasNonSuppressibleCodexExitOneDiagnostics(
     .filter((value): value is string => Boolean(value))
     .join('\n');
 
-  return /remote compaction failed|compact_error/i.test(diagnosticText);
+  return /remote compaction failed|compact_error|model_not_found|model_not_in_accessible_catalog/i.test(diagnosticText);
 }
 
 function toTomlString(value: string): string {
@@ -711,7 +714,7 @@ export class CodexAgentService implements AgentService {
    * NOT dispatch ~/.codex/hooks.json Stop hooks (H0 spike 2026-06-11), so the
    * Claude Code F177-G routing guard never fires for codex/gpt52. The serial
    * route layer applies a server-side remedial guard instead. Covers all
-   * CodexAgentService instances (codex GPT-5.5 + gpt52 GPT-5.4).
+   * CodexAgentService instances (codex GPT-6.2 Sol + gpt52 GPT-6.3 Astra).
    *
    * NOTE: do NOT derive this from injectsL0Natively() — codex injects L0
    * natively yet still needs the guard, so the two capabilities are orthogonal.

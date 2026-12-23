@@ -67,6 +67,22 @@ const MODEL_PRICING: Record<string, ModelPricing> = {
     cachedInputPerMillion: 1.0,
     outputPerMillion: 45.0,
   },
+  // OpenAI GPT-6 family — standard context (up to 272K input tokens)
+  'gpt-6.2-sol': {
+    inputPerMillion: 2.0,
+    cachedInputPerMillion: 0.1,
+    outputPerMillion: 10.0,
+  },
+  'gpt-6.3-astra': {
+    inputPerMillion: 8.0,
+    cachedInputPerMillion: 0.4,
+    outputPerMillion: 40.0,
+  },
+  'gpt-6-luna': {
+    inputPerMillion: 0.1,
+    cachedInputPerMillion: 0.01,
+    outputPerMillion: 0.5,
+  },
 };
 
 export function getModelPricing(model: string): ModelPricing | undefined {

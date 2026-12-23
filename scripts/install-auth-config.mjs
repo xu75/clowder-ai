@@ -17,10 +17,15 @@ const BUILTIN_ACCOUNT_SPECS = [
     id: 'claude',
     displayName: 'Claude',
     client: 'anthropic',
-    models: ['claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101'],
+    models: ['claude-opus-5-5', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101'],
   },
-  { id: 'codex', displayName: 'Codex', client: 'openai', models: ['gpt-5.3-codex', 'gpt-5.4', 'gpt-5.3-codex-spark'] },
-  { id: 'gemini', displayName: 'Gemini', client: 'google', models: ['gemini-3.1-pro-preview', 'gemini-2.5-pro'] },
+  { id: 'codex', displayName: 'Codex', client: 'openai', models: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna'] },
+  {
+    id: 'gemini',
+    displayName: 'Gemini',
+    client: 'google',
+    models: ['Gemini Carbon (Medium)', 'Gemini Neon (High)', 'Claude Opus 5.5 (High)'],
+  },
   { id: 'kimi', displayName: 'Kimi', client: 'kimi', models: ['kimi-code/kimi-for-coding'] },
   { id: 'opencode', displayName: 'OpenCode', client: 'opencode', models: ['claude-opus-4-6', 'claude-sonnet-4-5'] },
 ];

@@ -24,9 +24,30 @@ describe('model-pricing', () => {
         'gpt-5.4-long',
         'gpt-5.5',
         'gpt-5.5-long',
+        'gpt-6.2-sol',
+        'gpt-6.3-astra',
+        'gpt-6-luna',
       ]) {
         assert.ok(getModelPricing(model), `missing pricing for ${model}`);
       }
+    });
+
+    it('uses official standard pricing for the mapped GPT-6 tiers', () => {
+      assert.deepEqual(getModelPricing('gpt-6.2-sol'), {
+        inputPerMillion: 2,
+        cachedInputPerMillion: 0.1,
+        outputPerMillion: 10,
+      });
+      assert.deepEqual(getModelPricing('gpt-6.3-astra'), {
+        inputPerMillion: 8,
+        cachedInputPerMillion: 0.4,
+        outputPerMillion: 40,
+      });
+      assert.deepEqual(getModelPricing('gpt-6-luna'), {
+        inputPerMillion: 0.1,
+        cachedInputPerMillion: 0.01,
+        outputPerMillion: 0.5,
+      });
     });
 
     it('long-context variants have higher rates than standard', () => {
@@ -79,6 +100,11 @@ describe('model-pricing', () => {
       // 200k input × $5/M + 10k output × $30/M = $1.0 + $0.3 = $1.3
       const cost = estimateCostFromTokens('gpt-5.5', 200_000, 10_000);
       assert.equal(cost, 1.3);
+    });
+
+    it('calculates cached GPT-6.2 Sol usage with official standard rates', () => {
+      const cost = estimateCostFromTokens('gpt-6.2-sol', 100_000, 10_000, 80_000);
+      assert.equal(cost, 0.148);
     });
 
     it('rounds to 6 decimal places', () => {

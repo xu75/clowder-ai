@@ -15,13 +15,14 @@ const CLIENT_OPTIONS: BuiltinAccountClient[] = ['anthropic', 'openai', 'google',
 const MODEL_SUGGESTIONS: Partial<Record<BuiltinAccountClient, string[]>> = {
   anthropic: [
     'claude-sonnet-4-6',
+    'claude-opus-5-5',
     'claude-opus-4-6',
     'claude-opus-4-6[1m]',
     'claude-sonnet-4-5-20250929',
     'claude-opus-4-5-20251101',
   ],
-  openai: ['gpt-5.4', 'gpt-5.3-codex', 'gpt-5.3-codex-spark'],
-  google: ['Gemini 3.1 Pro (High)', 'Gemini 3.1 Pro (Low)', 'Gemini 3.5 Flash (High)', 'Claude Opus 4.6 (Thinking)'],
+  openai: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna'],
+  google: ['Gemini Carbon (Medium)', 'Gemini Neon (High)', 'Claude Opus 5.5 (High)'],
   opencode: ['claude-sonnet-4-6', 'claude-opus-4-6'],
 };
 
