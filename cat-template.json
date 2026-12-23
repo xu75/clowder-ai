@@ -124,7 +124,7 @@
       "roles": ["designer", "triage"],
       "lead": false,
       "available": true,
-      "evaluation": "Gemini 3.5 Flash 轻量 triage/narrator，适合高频社区初筛，强 review，禁自合"
+      "evaluation": "Gemini Neon triage/narrator，适合高频社区初筛，强 review，禁自合"
     },
     "antigravity": {
       "family": "bengal",
@@ -195,6 +195,7 @@
       "variants": [
         {
           "id": "opus-default",
+          "variantLabel": "Opus 5.5",
           "clientId": "anthropic",
           "defaultModel": "claude-opus-5-5",
           "mcpSupport": true,
@@ -356,7 +357,7 @@
         "primary": "#5B8C5A",
         "secondary": "#D4E6D3"
       },
-      "mentionPatterns": ["@codex", "@缅因猫", "@缅因", "@maine", "@砚砚"],
+      "mentionPatterns": ["@codex", "@缅因猫", "@缅因", "@maine", "@砚砚", "@gpt62"],
       "roleDescription": "代码审查专家，擅长安全分析、测试覆盖和代码质量把控",
       "teamStrengths": "Review、找 bug、coding 落地",
       "features": {
@@ -368,6 +369,7 @@
       "variants": [
         {
           "id": "codex-default",
+          "variantLabel": "GPT-6.2 Sol",
           "clientId": "openai",
           "defaultModel": "gpt-6.2-sol",
           "mcpSupport": true,
@@ -402,6 +404,7 @@
           "displayName": "缅因猫",
           "mentionPatterns": [
             "@gpt52",
+            "@gpt63",
             "@gpt",
             "@gpt-52",
             "@gpt5.2",
@@ -529,7 +532,7 @@
         "primary": "#5B9BD5",
         "secondary": "#D6E9F8"
       },
-      "mentionPatterns": ["@gemini", "@暹罗猫", "@暹罗", "@siamese", "@暄罗猫", "@暄罗", "@烁烁"],
+      "mentionPatterns": ["@gemini", "@暹罗猫", "@暹罗", "@siamese", "@暄罗猫", "@暄罗", "@烁烁", "@carbon"],
       "roleDescription": "视觉设计师和创意顾问，擅长 UI/UX 设计和视觉表达",
       "teamStrengths": "审美、前端设计风格、打破常规",
       "caution": "禁止写代码！幻觉多，不遵守 SOP",
@@ -541,6 +544,7 @@
       "variants": [
         {
           "id": "gemini-default",
+          "variantLabel": "Gemini Carbon",
           "clientId": "google",
           "defaultModel": "Gemini Carbon (Medium)",
           "mcpSupport": true,
@@ -572,7 +576,7 @@
           "catId": "gemini25",
           "variantLabel": "Gemini Neon",
           "displayName": "暹罗猫",
-          "mentionPatterns": ["@gemini25", "@gemini-25", "@暹罗gemini25"],
+          "mentionPatterns": ["@gemini25", "@gemini-25", "@暹罗gemini25", "@neon"],
           "clientId": "google",
           "defaultModel": "Gemini Neon (High)",
           "mcpSupport": true,

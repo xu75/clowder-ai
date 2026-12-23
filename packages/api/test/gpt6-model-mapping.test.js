@@ -40,3 +40,24 @@ describe('Opus and AGY member defaults', () => {
     assert.deepEqual(template.clientDefaults.gemini.models.slice(0, 2), models);
   });
 });
+
+it('keeps public handles on the intended members after catalog updates', () => {
+  const handles = new Map();
+  for (const breed of template.breeds) {
+    for (const alias of breed.mentionPatterns ?? []) handles.set(alias, breed.catId);
+    for (const member of breed.variants) {
+      for (const alias of member.mentionPatterns ?? []) handles.set(alias, member.catId ?? breed.catId);
+    }
+  }
+  for (const [alias, id] of Object.entries({
+    '@gpt62': 'codex',
+    '@gpt63': 'gpt52',
+    '@gpt52': 'gpt52',
+    '@spark': 'spark',
+    '@opus': 'opus',
+    '@carbon': 'gemini',
+    '@neon': 'gemini25',
+    '@gemini25': 'gemini25',
+  }))
+    assert.equal(handles.get(alias), id, alias);
+});

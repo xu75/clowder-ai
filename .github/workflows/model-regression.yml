@@ -1,0 +1,45 @@
+name: Model regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model-routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify project Codex CLI and build API
+        run: |
+          ./node_modules/.bin/codex --version
+          pnpm --dir packages/api build
+      - name: Check models, provider errors and reply persistence
+        working-directory: packages/api
+        env:
+          CAT_CAFE_DISABLE_SHARED_STATE_PREFLIGHT: '1'
+        run: |
+          bash ./scripts/with-test-home.sh node --import "$PWD/test/helpers/setup-cat-registry.js" \
+            --test --test-timeout=60000 test/gpt6-model-mapping.test.js \
+            test/anthropic-model-override.test.js test/codex-agent-service.test.js \
+            test/gemini-agent-service.test.js test/route-serial-routing-guard-remedial.test.js \
+            test/routing-guard-remedial.test.js test/install-auth-config-script.test.js \
+            test/config/model-pricing.test.js test/context-window-sizes.test.js
+      - name: Check model effort and Hub suggestions
+        run: |
+          pnpm --dir packages/shared exec vitest run src/__tests__/cli-effort.test.ts
+          pnpm --dir packages/web exec vitest run src/components/__tests__/unified-auth-modal-model-suggestions.test.ts
