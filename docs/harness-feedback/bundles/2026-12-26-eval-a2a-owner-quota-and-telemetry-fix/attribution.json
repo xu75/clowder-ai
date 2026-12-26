@@ -1,0 +1,106 @@
+{
+  "verdictId": "2026-12-26-eval-a2a-owner-quota-and-telemetry-fix",
+  "featureId": "F167",
+  "evalSnapshotId": "eval-F167-2026-12-26",
+  "generatedAt": "2026-12-26T03:02:33.299Z",
+  "findings": [
+    {
+      "id": "AR-2026-12-26-001",
+      "relatedFeature": "F167",
+      "frictionSignal": {
+        "type": "owner-quota-recurrence-and-runtime-telemetry-disabled",
+        "severity": "high",
+        "confidence": 0.99
+      },
+      "attribution": {
+        "primaryLayer": "environment_drift",
+        "pipelineOrHuman": "human-required",
+        "evidence": [
+          {
+            "type": "telemetry-health",
+            "anchor": "runtime/pid-91574/telemetry-health",
+            "excerpt": "At 03:02:33 UTC, an authenticated session returned health and process-info HTTP 200. Health reported OTel disabled because HMAC salt validation failed. Startup independently logged the same condition on 23 December."
+          },
+          {
+            "type": "telemetry-endpoint",
+            "anchor": "runtime/pid-91574/telemetry-endpoints",
+            "excerpt": "Traces stats, metrics, metrics history and grounding samples returned HTTP 503. Coverage is 2 of 6 endpoints. The trace window is empty because no trace store is available."
+          },
+          {
+            "type": "telemetry-gap",
+            "anchor": "L1/l1.streak_warn_count",
+            "excerpt": "l1.streak_warn_count unavailable. No rate can be derived from the unavailable counter."
+          },
+          {
+            "type": "telemetry-gap",
+            "anchor": "C1/c1.hold_zombie_count",
+            "excerpt": "c1.hold_zombie_count unavailable. No rate can be derived from the unavailable counter."
+          },
+          {
+            "type": "telemetry-gap",
+            "anchor": "C2/c2.verdict_without_pass_count",
+            "excerpt": "c2.verdict_without_pass_count unavailable. No rate can be derived from the unavailable counter."
+          },
+          {
+            "type": "telemetry-gap",
+            "anchor": "route-serial/inline_action.checked",
+            "excerpt": "inline_action.checked unavailable. No rate can be derived from the unavailable counter."
+          },
+          {
+            "type": "telemetry-gap",
+            "anchor": "grounding-phase-o/grounding.check_total",
+            "excerpt": "grounding.check_total, grounding.verdict_total, grounding.mismatch_sample_count unavailable. Sample redaction is unavailable, so mismatch patterns and a move beyond shadow cannot be evaluated."
+          },
+          {
+            "type": "runtime-scheduler",
+            "anchor": "runtime/pid-91574/github-pollers",
+            "excerpt": "There were zero schedule rows in the active project capability registry and zero GitHub poller registrations in the PID 91574 startup log; the generic rehydration summary appeared once. Same observed result as 25 December."
+          },
+          {
+            "type": "owner-task",
+            "anchor": "thread_eval_friction/task/0001790910664256-000456-e2794290",
+            "excerpt": "The existing Opus task remains doing with updatedAt 1798083520258, 47.398 hours old at cutoff versus 23.356 hours at the previous checkpoint. This exceeds the 24-hour acknowledgment threshold."
+          },
+          {
+            "type": "owner-dispatch",
+            "anchor": "thread_eval_friction/0001798167813798-000054-0d917286",
+            "excerpt": "The 25 December handoff reached Opus, but its attempted receipt ended in a provider HTTP 403 for insufficient quota. No durable task update followed by the checkpoint."
+          },
+          {
+            "type": "github-pr",
+            "anchor": "github/xu75/clowder-ai/pull/187@46fde6f876d310ba3b35d8903fb0a3d65db6f224",
+            "excerpt": "The warning-only PR remains open at the independently reviewed head, with one P1 and three P2 findings in thread_eval_friction message 0001798083542115-000041-341749ee. There is no revised head or GitHub check run for it."
+          },
+          {
+            "type": "github-pr",
+            "anchor": "github/xu75/clowder-ai/pull/81@ca418798927887462c0fb56aba4037918c6538a4",
+            "excerpt": "The F167 repair PR remains open with conflicts and failing Test (Public) and Directory Size Guard checks."
+          },
+          {
+            "type": "github-pr",
+            "anchor": "github/xu75/clowder-ai/pull/11@6ae3f310248d374e32a448dd587b804141a7139e",
+            "excerpt": "The source PR remains open with a failing Build check."
+          },
+          {
+            "type": "baseline",
+            "anchor": "github/xu75/clowder-ai/pull/188",
+            "excerpt": "25 December evidence merged with sourceThreadId. Its raw inputs date to 5 September. The current authenticated probe measures December state independently."
+          },
+          {
+            "type": "legacy-schedule",
+            "anchor": "scheduler/eval-a2a/legacy-disabled",
+            "excerpt": "The current scheduled payload has zero legacy task IDs and disabled cleanup. No harness-fit-digest line appears in the current API process log."
+          }
+        ]
+      },
+      "proposedAction": [
+        {
+          "action": "runtime-fix",
+          "target": "F167/owner-route-and-poller-recovery",
+          "rationale": "Restore a funded route for the existing owner task. Revise the start-up guard under independent review. Coordinate operator-managed restoration of GitHub schedules and telemetry configuration, then verify one terminal CI owner wake and fresh Phase O evidence."
+        }
+      ],
+      "status": "open"
+    }
+  ]
+}
