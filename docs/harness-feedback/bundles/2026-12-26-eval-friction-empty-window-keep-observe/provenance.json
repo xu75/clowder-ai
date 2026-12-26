@@ -1,0 +1,16 @@
+{
+  "verdictId": "2026-12-26-eval-friction-empty-window-keep-observe",
+  "rawInputs": [
+    {
+      "path": "docs/harness-feedback/bundles/2026-12-26-eval-friction-empty-window-keep-observe/raw/rollup-report.json",
+      "sha256": "62e4b11aac40b38c0213e9d5cc35abc7b3a1b64a3cec266d454d1b0f0a884f28"
+    }
+  ],
+  "generatedAt": "2026-12-26T03:04:42.675Z",
+  "generator": {
+    "name": "eval-friction-live-verdict",
+    "version": "1"
+  },
+  "sanitizeRulesVersion": "f245-friction-rollup-v1",
+  "sourceThreadId": "thread_eval_friction"
+}
