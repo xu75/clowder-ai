@@ -1,0 +1,20 @@
+{
+  "verdictId": "2026-12-26-eval-a2a-owner-quota-and-telemetry-fix",
+  "rawInputs": [
+    {
+      "path": "docs/harness-feedback/snapshots/2026-12-26T03-02-33-299Z-F167-eval.yaml",
+      "sha256": "63a140cee720840e17ab75e7da8a0dd8115a0efffb67320eb4720ea72fd591c0"
+    },
+    {
+      "path": "docs/harness-feedback/attributions/2026-12-26T03-02-33-299Z-F167-attribution.yaml",
+      "sha256": "d7c5d68586f7f69a2601f50044226a6e7f8b5f999cd56c5c5febeba80b30e6bc"
+    }
+  ],
+  "generatedAt": "2026-12-26T03:02:33.299Z",
+  "generator": {
+    "name": "eval-a2a-live-verdict",
+    "version": "1"
+  },
+  "sanitizeRulesVersion": "f192-e-pilot-v1",
+  "sourceThreadId": "thread_eval_a2a"
+}
