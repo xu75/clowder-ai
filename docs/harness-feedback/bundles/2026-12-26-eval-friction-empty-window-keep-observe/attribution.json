@@ -1,0 +1,11 @@
+{
+  "verdictId": "2026-12-26-eval-friction-empty-window-keep-observe",
+  "featureId": "F245",
+  "evalSnapshotId": "eval-F245-2026-12-26",
+  "generatedAt": "2026-12-26T03:04:42.675Z",
+  "findings": [],
+  "noFindingRecord": {
+    "reason": "no friction cluster surfaced in the selected window",
+    "evidence": "friction-rollup/cluster_count"
+  }
+}
