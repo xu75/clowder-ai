@@ -1,0 +1,20 @@
+{
+  "verdictId": "2026-12-27-eval-a2a-owner-execution-and-poller-fix",
+  "rawInputs": [
+    {
+      "path": "docs/harness-feedback/snapshots/2026-12-27T03-00-51-471Z-F167-eval.yaml",
+      "sha256": "b29c7b6f5891508a62133a94834fa982ea5968a99fb8664bf08a1e99fbeada27"
+    },
+    {
+      "path": "docs/harness-feedback/attributions/2026-12-27T03-00-51-471Z-F167-attribution.yaml",
+      "sha256": "7ef42656df77b95bce5fca6dffe5d0ad4e55f188206ba8a97d24c47b077cc42b"
+    }
+  ],
+  "generatedAt": "2026-12-27T03:00:51.471Z",
+  "generator": {
+    "name": "eval-a2a-live-verdict",
+    "version": "1"
+  },
+  "sanitizeRulesVersion": "f192-e-pilot-v1",
+  "sourceThreadId": "thread_eval_a2a"
+}
