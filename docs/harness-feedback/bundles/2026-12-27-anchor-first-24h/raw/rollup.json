@@ -1,0 +1,55 @@
+{
+  "verdictId": "2026-12-27-anchor-first-24h",
+  "selector": {
+    "kind": "anchor-telemetry-snapshot",
+    "windowStartMs": 1798254000000,
+    "windowEndMs": 1798340400000
+  },
+  "rollup": {
+    "perTool": {
+      "thread-context": {
+        "previewResponses": 10,
+        "previewedItems": 50,
+        "drills": 0,
+        "drilledUniqueItems": 0,
+        "openRateByItem": 0,
+        "returnedChars": 21766,
+        "originalChars": 243929,
+        "charsSaved": 222163,
+        "drillChars": 0,
+        "netBenefit": 222163
+      }
+    },
+    "orphanDrills": 2,
+    "adoption": {
+      "explicitAnchorCalls": 0,
+      "explicitFullCalls": 4,
+      "defaultAnchorCalls": 10,
+      "defaultFullCalls": 0,
+      "legacyEquivalentAnchorCalls": 0,
+      "legacyEquivalentFullCalls": 0,
+      "unknownModeCalls": 0,
+      "uniqueCatsExplicitAnchor": 0
+    },
+    "track1Snapshot": {
+      "returnedByTool": {
+        "list-tasks": 1,
+        "thread-context": 23,
+        "pending-mentions": 2
+      },
+      "returnedCharsByTool": {
+        "list-tasks": 1931,
+        "thread-context": 241527,
+        "pending-mentions": 593
+      },
+      "drillByTool": {
+        "get-message": 14,
+        "list-tasks": 7
+      },
+      "drillCharsByTool": {
+        "get-message": 52583,
+        "list-tasks": 6114
+      }
+    }
+  }
+}

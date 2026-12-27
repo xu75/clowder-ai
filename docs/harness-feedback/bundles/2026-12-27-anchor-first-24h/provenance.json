@@ -1,0 +1,16 @@
+{
+  "verdictId": "2026-12-27-anchor-first-24h",
+  "rawInputs": [
+    {
+      "path": "docs/harness-feedback/bundles/2026-12-27-anchor-first-24h/raw/rollup.json",
+      "sha256": "099d2a7c92f5c2ef8c32c48ff251dc6570f87b6f67f93f86c7fb93906cd068ff"
+    }
+  ],
+  "generatedAt": "2026-12-27T03:03:04.150Z",
+  "generator": {
+    "name": "eval-anchor-first-live-verdict",
+    "version": "1"
+  },
+  "sanitizeRulesVersion": "f236-anchor-telemetry-v1",
+  "sourceThreadId": "thread_eval_anchor_first"
+}

@@ -1,0 +1,47 @@
+{
+  "verdictId": "2026-12-27-anchor-first-24h",
+  "featureId": "F236",
+  "evalSnapshotId": "eval-F236-2026-12-27",
+  "generatedAt": "2026-12-27T03:03:04.150Z",
+  "findings": [
+    {
+      "id": "AF-2026-12-27-thread-context",
+      "relatedFeature": "F236",
+      "sunsetSignals": {
+        "anchorTax": false,
+        "highOpenRate": false,
+        "netNegative": false
+      },
+      "frictionSignal": {
+        "type": "anchor.open_rate.thread-context",
+        "severity": "low",
+        "confidence": 0.8,
+        "detectedAt": "2026-12-27T03:03:04.150Z"
+      },
+      "attribution": {
+        "primaryLayer": "needs_investigation",
+        "evidence": [
+          {
+            "type": "counter",
+            "anchor": "anchor-telemetry-rollup/thread-context_drilled_unique_items",
+            "excerpt": "thread-context: 0/50 items drilled (0.0% open rate), charsSaved=222163, drillChars=0, netBenefit=222163"
+          }
+        ]
+      },
+      "proposedAction": [
+        {
+          "action": "keep-observe",
+          "target": "anchor-telemetry-rollup/thread-context",
+          "rationale": "Open rate 0.0%: 0/50 items drilled, net benefit 222163 chars"
+        }
+      ]
+    }
+  ],
+  "sunsetAssessment": {
+    "toolCount": 1,
+    "toolsWithAnchorTax": 0,
+    "toolsNetNegative": 0,
+    "toolsHighOpenRate": 0,
+    "lowSampleToolCount": 0
+  }
+}
