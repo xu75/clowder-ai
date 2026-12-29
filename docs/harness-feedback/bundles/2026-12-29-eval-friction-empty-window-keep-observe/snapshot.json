@@ -1,0 +1,25 @@
+{
+  "verdictId": "2026-12-29-eval-friction-empty-window-keep-observe",
+  "evalSnapshotId": "eval-F245-2026-12-29",
+  "featureId": "F245",
+  "generatedAt": "2026-12-29T03:02:18.780Z",
+  "window": {
+    "startMs": 1798254000000,
+    "endMs": 1798513200000,
+    "durationHours": 72
+  },
+  "components": [
+    {
+      "id": "friction-rollup",
+      "name": "friction rollup (Top-N + sensorForm)",
+      "confidence": "low",
+      "activationCounts": {},
+      "frictionCounts": {
+        "cluster_count": 0,
+        "top_cluster_count": 0,
+        "tail_cluster_count": 0,
+        "tail_signal_count": 0
+      }
+    }
+  ]
+}
