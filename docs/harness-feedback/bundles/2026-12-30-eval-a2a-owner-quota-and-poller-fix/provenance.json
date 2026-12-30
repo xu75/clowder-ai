@@ -1,0 +1,20 @@
+{
+  "verdictId": "2026-12-30-eval-a2a-owner-quota-and-poller-fix",
+  "rawInputs": [
+    {
+      "path": "docs/harness-feedback/snapshots/2026-12-30T03-00-52-531Z-F167-eval.yaml",
+      "sha256": "e0e1075a85e3c229d4e2e4e1aa18d656d41b46dff9a2ab25b939faa462abfc7c"
+    },
+    {
+      "path": "docs/harness-feedback/attributions/2026-12-30T03-00-52-531Z-F167-attribution.yaml",
+      "sha256": "921f81387ea40a7b1d3c047b99a7f83eef652e1d5d04b9b05a73d0633532cd31"
+    }
+  ],
+  "generatedAt": "2026-12-30T03:00:52.531Z",
+  "generator": {
+    "name": "eval-a2a-live-verdict",
+    "version": "1"
+  },
+  "sanitizeRulesVersion": "f192-e-pilot-v1",
+  "sourceThreadId": "thread_eval_a2a"
+}
