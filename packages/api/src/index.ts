@@ -4291,7 +4291,10 @@ async function main(): Promise<void> {
           if (redisClient) await redisClient.set('community:reconciler:baseline-established', '1');
         },
       });
-      app.log.info('[api] F202-2B: GitHub schedule resources rehydrated via plugin framework');
+      const githubTaskIds = taskRunnerV2.getRegisteredTasks().filter((id) => id.startsWith('schedule:github:'));
+      app.log.info(
+        `[api] F202-2B: GitHub schedule resources rehydrated via plugin framework (${githubTaskIds.length} registered: ${githubTaskIds.join(', ') || 'none'})`,
+      );
     }
   }
 
@@ -4618,6 +4621,17 @@ async function main(): Promise<void> {
     } else {
       throw err;
     }
+  }
+
+  // F202-2: Startup guard. Active PR/issue tracking with no GitHub pollers registered means
+  // wake-ups silently never fire (2026-07-15 missed-wake incident). Read-only: warn, never rewrite capabilities.json.
+  {
+    const { checkGitHubPollerCoverage } = await import('./domains/plugin/github-poller-coverage.js');
+    await checkGitHubPollerCoverage({
+      taskStore,
+      registeredTaskIds: taskRunnerV2.getRegisteredTasks(),
+      log: app.log,
+    });
   }
 
   // F139: Start unified scheduler (all registered specs)
