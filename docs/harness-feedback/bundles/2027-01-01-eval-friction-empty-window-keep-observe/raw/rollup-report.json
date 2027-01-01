@@ -1,0 +1,39 @@
+{
+  "verdictId": "2027-01-01-eval-friction-empty-window-keep-observe",
+  "selector": {
+    "kind": "friction-rollup-snapshot",
+    "windowStartMs": 1798513200000,
+    "windowEndMs": 1798772400000,
+    "topN": 10,
+    "tokenCap": 4000
+  },
+  "window": {
+    "sinceMs": 1798513200000,
+    "untilMs": 1798772400000
+  },
+  "signalCount": 0,
+  "clusterCount": 0,
+  "degraded": true,
+  "droppedChannels": [],
+  "report": {
+    "window": {
+      "sinceMs": 1798513200000,
+      "untilMs": 1798772400000
+    },
+    "generatedAt": "2027-01-01T03:02:19.715Z",
+    "topClusters": [],
+    "actionableCandidates": [],
+    "referenceOnly": [],
+    "tailSummary": {
+      "clusterCount": 0,
+      "signalCount": 0,
+      "byChannel": {}
+    },
+    "degraded": true,
+    "droppedChannels": [],
+    "tokenBudget": {
+      "cap": 4000,
+      "estimated": 78
+    }
+  }
+}
